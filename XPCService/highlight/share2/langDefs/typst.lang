@@ -1,0 +1,36 @@
+Description="Typst"
+
+Categories = {"markup"}
+
+Digits=[[ (?:0[xX][0-9a-fA-F]+|\d+\.?\d*(?:[eE][+-]?\d+)?(?:pt|mm|cm|in|em|fr|deg|rad|%)?) ]]
+
+Keywords={
+  -- headings
+  { Id=1, Regex=[[^\s*=+\s.*$]] },
+  -- keywords introduced by '#' or used in code blocks
+  { Id=2, Regex=[[#(?:let|set|show|import|include|if|else|for|while|return|break|continue|context|in|not|and|or|as)\b]] },
+  -- function / variable calls
+  { Id=3, Regex=[[#[A-Za-z_][\w\-]*(?:\.[A-Za-z_][\w\-]*)*]] },
+  -- labels and references
+  { Id=4, Regex=[[<[A-Za-z0-9_:.\-]+>]] },
+  { Id=4, Regex=[[@[A-Za-z0-9_:.\-]+]] },
+  -- inline maths
+  { Id=4, Regex=[[\$[^$]*\$]] },
+  -- list and enum markers, term lists
+  { Id=2, Regex=[[^\s*(?:[-+]|\d+\.)\s]] },
+  { Id=2, Regex=[[^\s*/\s[^:\n]+:]] },
+}
+
+Strings={
+  Delimiter=[["]],
+  Escape=[[\\]],
+}
+
+Comments={
+  { Block=true, Nested=true, Delimiter={ [[\/\*]], [[\*\/]] } },
+  { Block=false, Delimiter={ [[//]] } },
+}
+
+IgnoreCase=false
+
+Operators=[[\(|\)|\{|\}|\[|\]|=|,|;|:]]

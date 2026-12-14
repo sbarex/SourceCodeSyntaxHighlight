@@ -1,5 +1,7 @@
   
 UTIs:
+    org.typst.typ:
+        syntax: typst
     _json: &json
         syntax: json
         
@@ -601,6 +603,8 @@ UTIs:
 
         
 extensions:
+    typ:
+        syntax: typst
     _json*: &json
         syntax: json
     _plist*: &plist
