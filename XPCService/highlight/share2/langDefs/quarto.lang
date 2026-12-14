@@ -1,0 +1,37 @@
+Description="Quarto Markdown"
+
+Categories = {"markup"}
+
+Keywords={
+  -- ATX headings
+  { Id=1, Regex=[[^\#{1,6}\s.+$]] },
+  -- horizontal rules, YAML front-matter fences and setext underlines
+  { Id=1, Regex=[[^\-{3,}\s*$]] },
+  { Id=1, Regex=[[^\={3,}\s*$]] },
+  -- fenced divs and callouts: ::: {.callout-note}
+  { Id=2, Regex=[[^\s*:{3,}.*$]] },
+  -- attribute blocks: {#fig-plot .class key="value"}
+  { Id=2, Regex=[[\{[\#\.][^}\n]*\}]] },
+  -- shortcodes: {{< include file.qmd >}}
+  { Id=3, Regex=[[\{\{<.*?>\}\}]] },
+  -- cross-references and citations: @fig-plot, [@smith2020]
+  { Id=4, Regex=[[\@[A-Za-z0-9_][A-Za-z0-9_:\-]*]] },
+  -- links
+  { Id=3, Regex=[[(\[[^\]\n]*\])\((?:https?://|\#|\.).*?\)]], Group=1 },
+  -- inline code: `x` and `{python} expr`
+  { Id=3, Regex=[[(?<!`)`[^`\n]+`(?!`)]] },
+  -- list markers and block quotes
+  { Id=2, Regex=[[^\s*(?:[-*+]|\d+[.)]|>)\s]] },
+}
+
+IgnoreCase=false
+
+NestedSections = {
+  { Lang="python",     Delimiter= { [[^```+\s*\{python[^}]*\}]], [[^```+\s*$]] } },
+  { Lang="r",          Delimiter= { [[^```+\s*\{r[ ,}][^}]*\}|^```+\s*\{r\}]], [[^```+\s*$]] } },
+  { Lang="julia",      Delimiter= { [[^```+\s*\{julia[^}]*\}]], [[^```+\s*$]] } },
+  { Lang="bash",       Delimiter= { [[^```+\s*\{(?:bash|sh|shell)[^}]*\}]], [[^```+\s*$]] } },
+  { Lang="sql",        Delimiter= { [[^```+\s*\{sql[^}]*\}]], [[^```+\s*$]] } },
+  { Lang="javascript", Delimiter= { [[^```+\s*\{(?:ojs|js|javascript)[^}]*\}]], [[^```+\s*$]] } },
+  { Lang="yaml",       Delimiter= { [[^```+\s*\{?ya?ml\}?]], [[^```+\s*$]] } },
+}
