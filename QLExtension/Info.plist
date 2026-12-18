@@ -102,6 +102,8 @@
 				<string>com.nutstore.down</string>
 				<string>com.nvidia.cuda</string>
 				<string>com.oracle.sql</string>
+				<string>org.typst.typ</string>
+				<string>org.quarto.qmd</string>
 				<string>com.sas.source</string>
 				<string>com.sass-lang.sass</string>
 				<string>com.sequel-ace.sequel-ace.sql</string>

@@ -462,6 +462,40 @@
 		<dict>
 			<key>UTTypeConformsTo</key>
 			<array>
+				<string>net.daringfireball.markdown</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Quarto Markdown Document</string>
+			<key>UTTypeIdentifier</key>
+			<string>org.quarto.qmd</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>qmd</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.source-code</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Typst Document</string>
+			<key>UTTypeIdentifier</key>
+			<string>org.typst.typ</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>typ</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
 				<string>public.item</string>
 			</array>
 			<key>UTTypeDescription</key>
@@ -480,7 +514,6 @@
 					<string>pck</string>
 					<string>tps</string>
 					<string>tpb</string>
-					<string>typ</string>
 					<string>tab</string>
 					<string>avt</string>
 					<string>con</string>

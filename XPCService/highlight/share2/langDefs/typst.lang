@@ -1,0 +1,46 @@
+Description="Typst"
+
+Categories = {"markup"}
+
+Digits=[[ (?:0[xX][0-9a-fA-F]+|\d+\.?\d*(?:[eE][+-]?\d+)?(?:pt|mm|cm|in|em|fr|deg|rad|%)?) ]]
+
+Keywords={
+  -- headings: "= Title", "== Subtitle"
+  { Id=1, Regex=[[^\s*=+\s.*$]] },
+
+  -- keywords introduced by '#' in markup mode
+  { Id=2, Regex=[[#(?:let|set|show|import|include|if|else|for|while|return|break|continue|context|in|not|and|or|as)\b]] },
+  -- keywords in code mode: at the start of an indented line, or after a closing bracket
+  { Id=2, Regex=[[^\s+(let|set|show|import|include|if|else|for|while|return|break|continue|context)\b]], Group=1 },
+  { Id=2, Regex=[=[[\}\]\)]\s*(else)\b]=], Group=1 },
+  { Id=2, Regex=[=[\s(in|not|and|or|as)\s+(?=[\w\(\[\"])]=] },
+  { Id=2, Regex=[=[:\s*(set|show)\s+[A-Za-z]]=], Group=1 },
+  -- literals in code mode
+  { Id=2, Regex=[=[[:=(,]\s*(none|auto|true|false)\b]=], Group=1 },
+
+  -- embedded function calls and variables: #text, #fig.supplement
+  { Id=3, Regex=[[#[A-Za-z_][\w\-]*(?:\.[A-Za-z_][\w\-]*)*]] },
+
+  -- labels, references and maths
+  { Id=4, Regex=[[<[A-Za-z0-9_:.\-]+>]] },
+  { Id=4, Regex=[[@[A-Za-z0-9_:\-]+(?:\.[A-Za-z0-9_:\-]+)*]] },
+  { Id=4, Regex=[[\$[^$]*\$]] },
+
+  -- list / enum markers and term lists
+  { Id=2, Regex=[[^\s*(?:[-+]|\d+\.)\s]] },
+  { Id=2, Regex=[[^\s*/\s[^:\n]+:]] },
+}
+
+Strings={
+  Delimiter=[["]],
+  Escape=[[\\]],
+}
+
+Comments={
+  { Block=true, Nested=true, Delimiter={ [[\/\*]], [[\*\/]] } },
+  { Block=false, Delimiter={ [[//]] } },
+}
+
+IgnoreCase=false
+
+Operators=[[=>|==|!=|<=|>=|\(|\)|\{|\}|\[|\]|=|,|;|:]]

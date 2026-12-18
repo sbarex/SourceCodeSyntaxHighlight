@@ -1,5 +1,9 @@
   
 UTIs:
+    org.quarto.qmd:
+        syntax: quarto
+    org.typst.typ:
+        syntax: typst
     _json: &json
         syntax: json
         
@@ -601,6 +605,10 @@ UTIs:
 
         
 extensions:
+    qmd:
+        syntax: quarto
+    typ:
+        syntax: typst
     _json*: &json
         syntax: json
     _plist*: &plist
