@@ -213,6 +213,7 @@
 				<string>org.pddl.pddl</string>
 				<string>org.python.compiled-script</string>
 				<string>org.python.restructuredtext</string>
+				<string>org.quarto.qmd</string>
 				<string>org.r-project.r</string>
 				<string>org.racket-lang.source</string>
 				<string>org.raml.raml</string>
@@ -240,6 +241,7 @@
 				<string>org.tug.tex</string>
 				<string>org.tug.tex.bibtex</string>
 				<string>org.tug.sty</string>
+				<string>org.typst.typ</string>
 				<string>org.unifiedfontobject.fea</string>
 				<string>org.vim.as-file</string>
 				<string>org.vim.asp-file</string>
