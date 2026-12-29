@@ -278,6 +278,9 @@ UTIs:
     org.pddl.pddl:
         syntax: lisp
     
+    org.quarto.qmd:
+        syntax: quarto
+    
     org.robotframework.robot:
         syntax: python
     dyn.ah62d4rv4ge81e55cr74g8:
@@ -293,6 +296,9 @@ UTIs:
     
     dyn.ah62d4rv4ge81e62:
         syntax: rust
+    
+    org.typst.typ:
+        syntax: typst
     
     org.xml-tools.source: *xml
     dyn.ah62d4rv4ge81u6k: *xml
@@ -822,6 +828,9 @@ extensions:
     # dyn.ah62d4rv4ge81a8mx:
     py3:
         syntax: python
+    
+    qmd:
+        syntax: quarto
             
     raml:
         syntax: yaml
@@ -908,7 +917,7 @@ extensions:
     tsx: *typescript
     
     typ:
-        syntax: sql
+        syntax: typst
         
     unity:
         syntax: yaml
